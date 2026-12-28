@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Questionário de aniversário do Espaço Ponta Verde.">
+  <meta name="theme-color" content="#EE6528">
+  <title>Questionário de Aniversário — Espaço Ponta Verde</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <!-- Logo vazada: apenas o contorno do quadrado e ESPAÇO na base,
+           sem fundo preto; o fundo da página aparece dentro dela. -->
+      <div class="logo" role="img" aria-label="Espaço Ponta Verde">
+        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EE6528"></stop>
+              <stop offset="55%" stop-color="#B7D929"></stop>
+              <stop offset="100%" stop-color="#0E7C86"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="7" y="7" width="106" height="106" rx="26" fill="none"
+                stroke="url(#logoGradient)" stroke-width="5"></rect>
+          <text x="60" y="101" text-anchor="middle" class="logo-word">ESPAÇO</text>
+        </svg>
+      </div>
+
+      <p class="pill">Espaço Ponta Verde</p>
+      <h1>Conte pra gente<br><span class="serif-accent">o seu dia</span></h1>
+      <p class="hero-text">
+        Preencha rapidinho para celebrarmos você no seu aniversário,
+        do jeitinho do Espaço Ponta Verde.
+      </p>
+    </header>
+
+    <!-- Balões vazados, discretos, fora da área de textos e da foto. -->
+    <div class="balloons" aria-hidden="true">
+      <svg viewBox="0 0 320 84" focusable="false">
+        <g fill="none" stroke-width="2.4" stroke-linecap="round">
+          <ellipse cx="38" cy="30" rx="17" ry="21" stroke="#EE6528"></ellipse>
+          <path d="M38 51 l-3 6 h6 z M38 57 q-6 8 0 16" stroke="#EE6528"></path>
+          <ellipse cx="92" cy="24" rx="14" ry="18" stroke="#B7D929"></ellipse>
+          <path d="M92 42 l-3 5 h6 z M92 47 q6 8 0 15" stroke="#B7D929"></path>
+          <ellipse cx="160" cy="32" rx="18" ry="22" stroke="#0E7C86"></ellipse>
+          <path d="M160 54 l-3 6 h6 z M160 60 q-6 7 0 14" stroke="#0E7C86"></path>
+          <ellipse cx="228" cy="24" rx="14" ry="18" stroke="#2E6FDB"></ellipse>
+          <path d="M228 42 l-3 5 h6 z M228 47 q6 8 0 15" stroke="#2E6FDB"></path>
+          <ellipse cx="282" cy="30" rx="17" ry="21" stroke="#EE6528"></ellipse>
+          <path d="M282 51 l-3 6 h6 z M282 57 q-6 8 0 16" stroke="#EE6528"></path>
+          <path d="M62 18 q4 -6 10 -4 M196 14 q4 -6 10 -4" stroke="#F4A261"></path>
+        </g>
+      </svg>
+    </div>
+
+    <div id="config-warning" class="config-warning" role="status" hidden>
+      O envio deste questionário ainda está sendo configurado.
+      Volte em instantes para concluir o seu cadastro.
+    </div>
+
+    <form id="birthday-form" novalidate>
+      <section class="card" aria-labelledby="dados-title">
+        <p class="pill pill-small">Passo 1</p>
+        <h2 id="dados-title">Seus dados</h2>
+
+        <div class="field">
+          <label for="name">Nome completo</label>
+          <input id="name" name="name" type="text" autocomplete="name"
+                 maxlength="120" required placeholder="Como você quer aparecer">
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefone / WhatsApp</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel"
+                 inputmode="tel" maxlength="20" required placeholder="DDD + número">
+          <p class="hint">
+            Pai ou mãe pode responder por uma criança sem telefone,
+            usando o próprio telefone neste campo.
+          </p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="data-title">
+        <p class="pill pill-small">Passo 2</p>
+        <h2 id="data-title">Data do aniversário</h2>
+
+        <div class="date-grid">
+          <div class="field">
+            <label for="day">Dia</label>
+            <input id="day" name="day" type="number" inputmode="numeric"
+                   min="1" max="31" required placeholder="1–31">
+          </div>
+          <div class="field">
+            <label for="month">Mês</label>
+            <select id="month" name="month" required>
+              <option value="">Selecione</option>
+              <option value="1">Janeiro</option>
+              <option value="2">Fevereiro</option>
+              <option value="3">Março</option>
+              <option value="4">Abril</option>
+              <option value="5">Maio</option>
+              <option value="6">Junho</option>
+              <option value="7">Julho</option>
+              <option value="8">Agosto</option>
+              <option value="9">Setembro</option>
+              <option value="10">Outubro</option>
+              <option value="11">Novembro</option>
+              <option value="12">Dezembro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="year">Ano <span class="optional">(opcional)</span></label>
+            <input id="year" name="year" type="number" inputmode="numeric"
+                   min="1900" max="2100" placeholder="Ano">
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="foto-title">
+        <p class="pill pill-small">Passo 3</p>
+        <h2 id="foto-title">Sua foto</h2>
+
+        <div class="photo-frame" id="photo-frame">
+          <img id="photo-preview" alt="Prévia da foto escolhida" hidden>
+          <div class="photo-placeholder" id="photo-placeholder">
+            <span class="photo-placeholder-title">Escolha sua foto mais bonita</span>
+            <span class="photo-placeholder-text">
+              Ela vai aparecer aqui, dentro da moldura do Espaço Ponta Verde.
+            </span>
+          </div>
+          <span class="photo-frame-word" aria-hidden="true">ESPAÇO</span>
+        </div>
+
+        <label class="photo-button" for="photo">Escolher foto</label>
+        <input class="visually-hidden" id="photo" name="photo" type="file"
+               accept="image/*" required>
+        <p class="hint" id="photo-status" aria-live="polite">
+          A foto é reduzida no seu celular antes do envio, para não pesar.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="detalhes-title">
+        <p class="pill pill-small">Passo 4</p>
+        <h2 id="detalhes-title">Um pouquinho de você</h2>
+
+        <div class="field">
+          <label for="verse">Versículo preferido <span class="optional">(opcional)</span></label>
+          <input id="verse" name="verse" type="text" maxlength="300"
+                 placeholder="Ex.: Salmo 118:24">
+        </div>
+
+        <div class="field">
+          <label for="ministry">Ministério</label>
+          <select id="ministry" name="ministry">
+            <option value="">Selecione, se participar de algum</option>
+            <option>Facilitadores</option>
+            <option>Tesoureiro</option>
+            <option>Secretária</option>
+            <option>Recepção</option>
+            <option>Diaconato</option>
+            <option>Mulher</option>
+            <option>Criança</option>
+            <option>Adolescente</option>
+            <option>Família</option>
+            <option>Classes Bíblicas</option>
+            <option>Jovens</option>
+            <option>Escola Sabatina</option>
+            <option>Comunicação</option>
+            <option>Mídia</option>
+            <option>Dê as Mãos</option>
+            <option>Patrimônio</option>
+            <option>Mordomia</option>
+            <option>Esporte e Lazer</option>
+            <option>Saúde</option>
+            <option>Louvor</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="likes">O que você gosta de fazer? <span class="optional">(opcional)</span></label>
+          <input id="likes" name="likes" type="text" maxlength="300"
+                 placeholder="Conte em poucas palavras">
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="autorizacao-title">
+        <p class="pill pill-small">Passo 5</p>
+        <h2 id="autorizacao-title">Autorização</h2>
+        <p class="section-text">
+          Você autoriza a postagem da sua homenagem de aniversário
+          no grupo interno do Espaço Ponta Verde?
+        </p>
+
+        <div class="choice-list" role="radiogroup" aria-label="Autorização de postagem">
+          <label class="choice">
+            <input type="radio" name="authorization" value="Sim, autorizo ser postado(a)" required>
+            <span>Sim, autorizo ser postado(a)</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="authorization" value="Não, prefiro não ser postado(a)" required>
+            <span>Não, prefiro não ser postado(a)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Campo invisível antispam: pessoas não devem preenchê-lo. -->
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Não preencha este campo</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p id="form-status" class="form-status" role="alert" aria-live="assertive" hidden></p>
+
+      <button id="submit-button" class="submit-button" type="submit">
+        Enviar meu cadastro
+      </button>
+      <p class="privacy-note">
+        Seus dados vão somente para a organização interna das homenagens
+        do Espaço Ponta Verde.
+      </p>
+    </form>
+
+    <section id="success-panel" class="card success-card" hidden aria-labelledby="success-title">
+      <p class="pill">Espaço Ponta Verde</p>
+      <h2 id="success-title">Cadastro <span class="serif-accent">recebido!</span></h2>
+      <p class="section-text">
+        Obrigado por preencher. Suas informações e a sua foto já foram
+        guardadas para a homenagem de aniversário.
+      </p>
+      <button id="another-button" class="submit-button" type="button">
+        Responder por outra pessoa / criança
+      </button>
+    </section>
+
+    <footer class="footer">Espaço Ponta Verde</footer>
+  </main>
+
+  <noscript>
+    <p class="noscript">Para responder ao questionário, ative o JavaScript do navegador.</p>
+  </noscript>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
