@@ -1,0 +1,23 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Segredos e configurações locais — nunca publicar
+.env
+.env.*
+!.env.example
+*.local.*
+config.local.js
+
+# Saídas e temporários
+_site/
+node_modules/
+*.log
+tmp/
+temp/
+
+# Fotos e respostas baixadas para conferência local
+respostas/
+fotos-baixadas/
